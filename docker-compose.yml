@@ -1,0 +1,41 @@
+
+
+services:
+  bot:
+    container_name: bot
+    build: .
+    depends_on:
+      - db
+
+  db:
+    container_name: db
+    image: postgres:15-trixie
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - db_data:/var/lib/postgresql/data
+
+volumes:
+  db_data:
+
+
+# В docker-compose.yml в сервисе bot добавь environment:
+
+# text
+
+# services:
+#   bot:
+#     container_name: bot
+#     build: .
+#     depends_on:
+#       - db
+#     environment:
+#       DB_HOST: db
+#       DB_USER: postgres
+#       DB_PASSWORD: postgres
+#       DB_NAME: postgres
+#       DB_PORT: 5432
